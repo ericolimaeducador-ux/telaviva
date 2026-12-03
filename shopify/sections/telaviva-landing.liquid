@@ -120,10 +120,19 @@
     <p class="line-note mono">Hidratante Reforço Protetor · Tecnologia BIOCIC® · Tatuagens grandes</p>
 
     <!-- PREÇO: pendente da margem de representante. Não publicar com valor provisório. -->
-    <div class="kit-buy" data-component="PriceBlock" data-state="pending">
-      <p class="price-pending">Preço e condições em definição.</p>
+    {% endraw %}{%- assign kit = all_products['kit-pos-tatuagem'] -%}
+{%- if kit.available -%}
+    <div class="kit-buy" data-component="PriceBlock" data-state="live">
+      <p class="kit-price">{{ kit.price | money }}</p>
+      <a class="btn btn-primary btn-lg" href="/cart/{{ kit.selected_or_first_available_variant.id }}:1" data-track="kit_buy">Comprar o Kit</a>
+      <p class="kit-note">Frete e formas de pagamento no checkout.</p>
+    </div>
+{%- else -%}
+    <div class="kit-buy" data-component="PriceBlock" data-state="soldout">
+      <p class="kit-price kit-price--off">Kit esgotado no momento.</p>
       <a class="btn btn-primary btn-lg" href="#contato" data-track="kit_cta">Quero ser avisado</a>
     </div>
+{%- endif -%}{% raw %}
 
     <div class="foot-bar mono"><span>Imagens: Pele Rara®, uso autorizado pelo fabricante</span><span>Kit Tattoo · 01</span></div>
   </div>
