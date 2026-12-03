@@ -31,8 +31,8 @@
 <!-- ───────────────────────── 01 · HERO ───────────────────────── -->
 <section class="hero" id="top" data-component="SkinHero">
   <div class="hero-video" data-component="HeroVideo">
-    <video class="hero-video-el" data-hero-video muted loop playsinline preload="metadata" poster="https://ericolimaeducador-ux.github.io/telaviva/video/hero-poster.webp" aria-label="Vídeo de apresentação, sem áudio, em repetição">
-      <source src="https://ericolimaeducador-ux.github.io/telaviva/video/hero.mp4" type="video/mp4">
+    <video class="hero-video-el" data-hero-video muted loop playsinline preload="metadata" poster="{% endraw %}{{ 'hero-poster.webp' | file_url }}{% raw %}" aria-label="Vídeo de apresentação, sem áudio, em repetição">
+      <source src="{% endraw %}{{ 'hero.mp4' | file_url }}{% raw %}" type="video/mp4">
     </video>
     <button class="hero-video-toggle" type="button" data-video-toggle aria-pressed="false" hidden>Pausar vídeo</button>
   </div>
@@ -101,7 +101,7 @@
     <ul class="products" role="list">
       <li class="product">
         <figure class="product-media">
-          <img src="https://ericolimaeducador-ux.github.io/telaviva/img/flyer/produto-espuma.webp" alt="Mãos tatuadas aplicando a espuma de limpeza Pele Rara®" loading="lazy" width="1400" height="620" />
+          <img src="{% endraw %}{{ 'produto-espuma.webp' | file_url }}{% raw %}" alt="Mãos tatuadas aplicando a espuma de limpeza Pele Rara®" loading="lazy" width="1400" height="620" />
         </figure>
         <h3 class="product-name">Espuma de limpeza</h3>
         <p class="product-tech mono">Tecnologia BIOBLOC®</p>
@@ -109,7 +109,7 @@
       </li>
       <li class="product">
         <figure class="product-media">
-          <img src="https://ericolimaeducador-ux.github.io/telaviva/img/flyer/produto-hidratante-concentrado.webp" alt="Frasco do Hidratante Concentrado Pele Rara® ao lado de uma máquina de tatuagem" loading="lazy" width="1400" height="620" />
+          <img src="{% endraw %}{{ 'produto-hidratante-concentrado.webp' | file_url }}{% raw %}" alt="Frasco do Hidratante Concentrado Pele Rara® ao lado de uma máquina de tatuagem" loading="lazy" width="1400" height="620" />
         </figure>
         <h3 class="product-name">Hidratante Concentrado</h3>
         <p class="product-tech mono">Tecnologia BIOCIC®</p>
@@ -151,14 +151,14 @@
     <div class="legs">
       <figure class="leg">
         <div class="leg-photo">
-          <img src="https://ericolimaeducador-ux.github.io/telaviva/img/flyer/perna-pele-rara-comparativo-1.webp" alt="Tatuagem de figura feminina com caveira e flor na coxa, pele avermelhada ao redor do traço, perna 1" loading="lazy" width="362" height="520" />
+          <img src="{% endraw %}{{ 'perna-pele-rara-comparativo-1.webp' | file_url }}{% raw %}" alt="Tatuagem de figura feminina com caveira e flor na coxa, pele avermelhada ao redor do traço, perna 1" loading="lazy" width="362" height="520" />
           <span class="leg-tag mono">Perna 1 · Produto do mercado</span>
         </div>
         <figcaption>Vermelhidão além do traço, com alterações pontuais na pele, calor local, maior sensibilidade e dor relatados.</figcaption>
       </figure>
       <figure class="leg">
         <div class="leg-photo">
-          <img src="https://ericolimaeducador-ux.github.io/telaviva/img/flyer/perna-pele-rara-comparativo-2.webp" alt="Tatuagem de tigre e cobra na coxa, pele sem vermelhidão ao redor do traço, perna 2" loading="lazy" width="488" height="661" />
+          <img src="{% endraw %}{{ 'perna-pele-rara-comparativo-2.webp' | file_url }}{% raw %}" alt="Tatuagem de tigre e cobra na coxa, pele sem vermelhidão ao redor do traço, perna 2" loading="lazy" width="488" height="661" />
           <span class="leg-tag mono">Perna 2 · Pele Rara®</span>
         </div>
         <figcaption>Resposta da pele equilibrada, sem alterações pontuais e com a cor do desenho preservada. <strong>Menos desconforto, sensibilidade e calor local relatados.</strong></figcaption>
@@ -191,11 +191,11 @@
     </div>
     <div class="histo">
       <figure>
-        <img src="https://ericolimaeducador-ux.github.io/telaviva/img/flyer/histologia-placebo.webp" alt="Corte histológico de pele humana no dia 7, grupo placebo, com derme desorganizada" loading="lazy" width="742" height="257" />
+        <img src="{% endraw %}{{ 'histologia-placebo.webp' | file_url }}{% raw %}" alt="Corte histológico de pele humana no dia 7, grupo placebo, com derme desorganizada" loading="lazy" width="742" height="257" />
         <figcaption><span class="pill mono">Placebo · D7</span> Pele sem formulação. Menor regeneração (menor projeção de queratinócitos) e derme desorganizada, com prejuízo estrutural.</figcaption>
       </figure>
       <figure>
-        <img src="https://ericolimaeducador-ux.github.io/telaviva/img/flyer/histologia-pele-rara.webp" alt="Corte histológico de pele humana no dia 7, grupo Pele Rara, com derme organizada" loading="lazy" width="750" height="258" />
+        <img src="{% endraw %}{{ 'histologia-pele-rara.webp' | file_url }}{% raw %}" alt="Corte histológico de pele humana no dia 7, grupo Pele Rara, com derme organizada" loading="lazy" width="750" height="258" />
         <figcaption><span class="pill pill--light mono">Pele Rara® · D7</span> Maior taxa de regeneração (maior projeção de queratinócitos), derme organizada, maior empacotamento e preservação de colágeno.</figcaption>
       </figure>
     </div>
@@ -206,7 +206,7 @@
           <p class="trial-num" aria-hidden="true">01</p>
           <div><h3 class="trial-title">Regeneração 2× mais rápida</h3><p class="trial-sub mono">Em cultura organotípica de pele humana</p></div>
         </header>
-        <img class="trial-chart" src="https://ericolimaeducador-ux.github.io/telaviva/img/flyer/grafico-regeneracao.webp" alt="Gráfico de barras da taxa de regeneração (%): basal e placebo próximos de 30, Pele Rara próximo de 70" loading="lazy" width="510" height="285" />
+        <img class="trial-chart" src="{% endraw %}{{ 'grafico-regeneracao.webp' | file_url }}{% raw %}" alt="Gráfico de barras da taxa de regeneração (%): basal e placebo próximos de 30, Pele Rara próximo de 70" loading="lazy" width="510" height="285" />
         <p>Aumento de <strong>2×</strong> na taxa de regeneração, em comparação com placebo e o grupo sem tratamento (basal). Metodologia alternativa ao uso de animais.</p>
       </article>
 
@@ -216,8 +216,8 @@
           <div><h3 class="trial-title">Ação rápida nas células</h3><p class="trial-sub mono">Microscopia de fluorescência · in vitro</p></div>
         </header>
         <div class="circles">
-          <figure><img src="https://ericolimaeducador-ux.github.io/telaviva/img/flyer/celula-queratinocitos.webp" alt="Microscopia de fluorescência de queratinócitos com ativo em verde e núcleos em azul" loading="lazy" width="519" height="519" /><figcaption class="pill pill--light mono">Queratinócitos</figcaption></figure>
-          <figure><img src="https://ericolimaeducador-ux.github.io/telaviva/img/flyer/celula-fibroblastos.webp" alt="Microscopia de fluorescência de fibroblastos com ativo em verde e núcleos em azul" loading="lazy" width="519" height="519" /><figcaption class="pill pill--light mono">Fibroblastos</figcaption></figure>
+          <figure><img src="{% endraw %}{{ 'celula-queratinocitos.webp' | file_url }}{% raw %}" alt="Microscopia de fluorescência de queratinócitos com ativo em verde e núcleos em azul" loading="lazy" width="519" height="519" /><figcaption class="pill pill--light mono">Queratinócitos</figcaption></figure>
+          <figure><img src="{% endraw %}{{ 'celula-fibroblastos.webp' | file_url }}{% raw %}" alt="Microscopia de fluorescência de fibroblastos com ativo em verde e núcleos em azul" loading="lazy" width="519" height="519" /><figcaption class="pill pill--light mono">Fibroblastos</figcaption></figure>
         </div>
         <p><strong>80%</strong> das gotículas no citoplasma em menos de 20 min. <strong class="c-green">Verde:</strong> ativo BIOCIC®. <strong class="c-blue">Azul:</strong> núcleo celular.</p>
       </article>
@@ -228,8 +228,8 @@
           <div><h3 class="trial-title">Chega até a tatuagem</h3><p class="trial-sub mono">Penetração em pele humana · in vitro</p></div>
         </header>
         <div class="circles">
-          <figure><img src="https://ericolimaeducador-ux.github.io/telaviva/img/flyer/penetracao-tradicional.webp" alt="Penetração de produto tradicional em pele humana, restrita à camada superficial" loading="lazy" width="519" height="519" /><figcaption class="pill pill--light mono">Produto tradicional</figcaption></figure>
-          <figure><img src="https://ericolimaeducador-ux.github.io/telaviva/img/flyer/penetracao-biocic.webp" alt="Penetração de BIOCIC em pele humana, atingindo a derme" loading="lazy" width="519" height="519" /><figcaption class="pill pill--light mono">BIOCIC®</figcaption></figure>
+          <figure><img src="{% endraw %}{{ 'penetracao-tradicional.webp' | file_url }}{% raw %}" alt="Penetração de produto tradicional em pele humana, restrita à camada superficial" loading="lazy" width="519" height="519" /><figcaption class="pill pill--light mono">Produto tradicional</figcaption></figure>
+          <figure><img src="{% endraw %}{{ 'penetracao-biocic.webp' | file_url }}{% raw %}" alt="Penetração de BIOCIC em pele humana, atingindo a derme" loading="lazy" width="519" height="519" /><figcaption class="pill pill--light mono">BIOCIC®</figcaption></figure>
         </div>
         <p><strong>Produtos tradicionais</strong> ficam restritos ao estrato córneo. Com BIOCIC®, os óleos atingem a derme, onde a agulha deposita o pigmento.</p>
       </article>
@@ -239,7 +239,7 @@
           <p class="trial-num" aria-hidden="true">04</p>
           <div><h3 class="trial-title">Acalma sem pesar</h3><p class="trial-sub mono">IL-6 e TNF-<span class="keep">α</span> · in vitro</p></div>
         </header>
-        <img class="trial-chart" src="https://ericolimaeducador-ux.github.io/telaviva/img/flyer/grafico-citocinas.webp" alt="Gráficos de IL-6 e TNF-α em macrófagos: Pele Rara próximo do basal, LPS elevado" loading="lazy" width="560" height="225" />
+        <img class="trial-chart" src="{% endraw %}{{ 'grafico-citocinas.webp' | file_url }}{% raw %}" alt="Gráficos de IL-6 e TNF-α em macrófagos: Pele Rara próximo do basal, LPS elevado" loading="lazy" width="560" height="225" />
         <p><strong>Ação calmante:</strong> sem alteração de IL-6 e TNF-α em macrófagos de sangue humano frente ao estímulo LPS. Não sobrecarrega uma pele que já está reagindo à sessão.</p>
       </article>
 
@@ -249,8 +249,8 @@
           <div><h3 class="trial-title">Estimula a renovação</h3><p class="trial-sub mono">Imuno-histoquímica · bordas de lesão, D7</p></div>
         </header>
         <div class="circles">
-          <figure><img src="https://ericolimaeducador-ux.github.io/telaviva/img/flyer/ihq-ck10.webp" alt="Imuno-histoquímica de CK10 nas bordas da lesão" loading="lazy" width="508" height="508" /><figcaption class="pill pill--light mono">CK10</figcaption></figure>
-          <figure><img src="https://ericolimaeducador-ux.github.io/telaviva/img/flyer/ihq-ki67.webp" alt="Imuno-histoquímica de Ki-67 nas bordas da lesão" loading="lazy" width="504" height="504" /><figcaption class="pill pill--light mono">Ki-67</figcaption></figure>
+          <figure><img src="{% endraw %}{{ 'ihq-ck10.webp' | file_url }}{% raw %}" alt="Imuno-histoquímica de CK10 nas bordas da lesão" loading="lazy" width="508" height="508" /><figcaption class="pill pill--light mono">CK10</figcaption></figure>
+          <figure><img src="{% endraw %}{{ 'ihq-ki67.webp' | file_url }}{% raw %}" alt="Imuno-histoquímica de Ki-67 nas bordas da lesão" loading="lazy" width="504" height="504" /><figcaption class="pill pill--light mono">Ki-67</figcaption></figure>
         </div>
         <p>Células evidenciando <strong>CK10</strong> (diferenciação celular) e <strong>Ki-67</strong> (proliferação celular) nas bordas da lesão.</p>
       </article>
@@ -260,7 +260,7 @@
           <p class="trial-num" aria-hidden="true">06</p>
           <div><h3 class="trial-title">Fórmula concentrada</h3><p class="trial-sub mono">Rastreamento de nanopartículas (NTA)</p></div>
         </header>
-        <img class="trial-chart" src="https://ericolimaeducador-ux.github.io/telaviva/img/flyer/grafico-nanoparticulas.webp" alt="Curva de distribuição de tamanho das nanopartículas, com pico em 155 nm" loading="lazy" width="520" height="300" />
+        <img class="trial-chart" src="{% endraw %}{{ 'grafico-nanoparticulas.webp' | file_url }}{% raw %}" alt="Curva de distribuição de tamanho das nanopartículas, com pico em 155 nm" loading="lazy" width="520" height="300" />
         <p>Mais de <strong>1 trilhão de nanogotículas por mL</strong>, feitas de alfa-bisabolol, óleo de rosa mosqueta, vitamina E e óleo de girassol.</p>
       </article>
     </div>
