@@ -11,31 +11,30 @@ Operadora: JSETTE7 Comércio de Produtos Médicos e Hospitalares LTDA, CNPJ 54.7
 Objetivo no lançamento: **captação** (B2B estúdios + interessados). Sem checkout, sem preço publicado. Checkout próprio só depois.
 Política de Privacidade em `politica-de-privacidade.html` (Vite multi-page), com link no formulário e no rodapé. Minuta v1.0, pendente de revisão jurídica; atualizar a lista de operadores sempre que mudar um fornecedor.
 
-## Estado atual (main publicada)
+## Estado atual (branch feat/flyer-redesign; main ainda com a versão anterior até o merge)
 URL: https://ericolimaeducador-ux.github.io/telaviva/ — deploy por GitHub Actions a cada push na `main`.
-Hero: tipografia (lockup em HTML + título) sobre a pele clara desfocada com véu claro — decisão do Erico, não trocar por imagem com logo. As peles com a logo "tatuada" (imagens ILUSTRATIVAS de marca, rótulo "Imagem ilustrativa") entram só nas caixas de imagem de pele, hoje a seção "problema" (`tela-pele-problema.webp`). Nunca apresentá-las como resultado ou pele de cliente.
-Feito: 11 seções; alegações corrigidas; depoimento da Paula Carolina (literal) + 3 imagens autorizadas da Pele Rara em `public/img/pele-rara-*.webp`; contato oficial; rodapé com razão social/CNPJ; SEO + Open Graph + JSON-LD + robots/sitemap + favicons PNG; fontes self-hosted (@fontsource); paleta pastel.
-Formulário B2B: só abre o WhatsApp oficial com a mensagem pré-preenchida (decisão do Erico, 03/10/2026: e-mail/Web3Forms/Cloudflare Worker foram testados e removidos por complexidade; ver histórico do git se voltar o assunto). Sem backend.
+Site refeito (03/12/2026) a partir do flyer "Pele Rara — Flyer Tatuagem": conteúdo, textos e artes saem exclusivamente dele (`public/img/flyer/`, extraídas do PDF sem alteração). Nome e logo do site são **Tela Viva** (marca no topo, no hero e no rodapé); a Pele Rara® aparece como marca dos produtos e crédito do material.
+Seções: hero (vídeo `public/video/hero.mp4`, em loop, mudo, no topo; recorte de 25 s do vídeo oficial Pele Rara® de 40 s (original 1920×1080 com áudio, fora do repo): sem o cartão final ("100% vegana/cruelty-free" e outro WhatsApp) e sem a cena "Não soma inflamação" (22,2–26,0 s do original); pausa por botão e por `prefers-reduced-motion`) + tese, etapas 00–03, produtos do Kit, "uma perna com cada produto", evidências (6 ensaios), parcerias (formulário), contato. Sem FAQ, sem preço, sem checkout.
+Operadora, CNPJ e endereço no rodapé/JSON-LD (JSETTE7). Política de Privacidade em `politica-de-privacidade.html` (minuta v1.0, pendente de revisão jurídica; atualizar a lista de operadores ao mudar fornecedor).
+Formulário B2B: só abre o WhatsApp oficial com a mensagem pré-preenchida (decisão do Erico, 03/10/2026). Sem backend.
 
-## Design (travado)
-- Pastel claro, sem cores pesadas, sem starbursts, sem gradientes chamativos. Tinta `#16140F` só em texto, logo e botões.
-- Tokens: sand-050 `#FBF7F1`, sand-100 `#F2EADF`, sand-200 `#E3D5C3`, blush `#F3DFD3`, sage `#DCE5D6`, oat `#EFE6D8`. `sand-400` nunca em texto.
-- Tipografia: Playfair Display (display), Inter (corpo), JetBrains Mono (mono). Raios 8/12/16/24, sombra sutil, 200 ms/300 ms.
-- Símbolo: onda da junção dermo-epidérmica com cápsula de anel duplo (corte histológico: a tinta fica na derme). Assets em `public/brand/`.
+## Design (travado — segue o flyer, decisão do Erico 03/12/2026)
+- Branco `#FFFFFF` e preto `#0A0A0A`; seções de evidência e parcerias em fundo preto. Sem pastéis, sem gradientes.
+- Tipografia: Montserrat (corpo e títulos), Oswald (títulos dos ensaios), JetBrains Mono (rótulos em caixa-alta). Fontes self-hosted (@fontsource).
+- Elementos do flyer: filete + rótulo duplo, quadrado numerado, pílula de legenda, barra de rodapé em mono.
+- Logo/nome: Tela Viva (marca em SVG inline `currentColor`; `public/brand/` guarda os arquivos). Nunca trocar pelo logo da Pele Rara®.
 - WCAG AA: contraste ≥ 4,5:1, alvos ≥ 44 px, `prefers-reduced-motion` respeitado.
-- Referência visual aprovada: mockup do Google Flow (hero pêssego, cards blush/sálvia, fase do meio em destaque).
 
-## Compliance — regras inegociáveis
-- Nenhuma alegação terapêutica (queloide, infecção, hematoma, "cicatriza", "desbota/não desbota", "reativa a cor").
-- Proibido sem documento do fabricante: "vegano", "cruelty-free", "dermatologicamente testado", nº ANVISA, "troca 30 dias", "envio rastreado", prazos de resposta. Hoje estão removidos ou comentados no HTML (FAQ de ANVISA e vegano). Nunca inventar número de registro, métrica ou estudo.
-- Evidência da BioCic® é **ex vivo** (Pereira Oliveira et al., Pharmaceutics 2023, DOI 10.3390/pharmaceutics15030999). Sempre dizer que não é eficácia clínica nem em pele tatuada.
-- Protocolo = o do fabricante (decisão do Erico, 03/10/2026): 2 semanas antes (espuma a cada banho + hidratante 4x/dia na região e ao redor); 15 dias após a sessão (lavar a tatuagem com a espuma ao menos 2x/dia + hidratante 4x/dia na pele AO REDOR, nunca sobre crosta/ferida); depois manutenção 1–2x/dia. Sobre tatuagem em cicatrização valem tatuador/dermatologista. O texto oficial cita "evitar infecção e queloides", "reverter hematomas" e "regeneração": NUNCA repetir no site (alegação de tratamento em cosmético).
-- O Kit Tattoo traz só a Espuma Facial de Sensação Ultra-Leve 150 ml (confirmado pelo Erico; a Espuma Suave de Amplo Espectro, com clorexidina, NÃO é do kit). O protocolo oficial menciona a Espuma/Sabonete de Amplo Espectro na 1ª semana antes e no pós: pendente confirmar com a Pele Rara que a Ultra-leve serve nessas fases.
-- Nunca mostrar partículas atravessando pele lesionada.
-- Depoimentos: reais, autorizados, citação literal, **sem rosto** (só recorte da tatuagem). O da Paula Carolina foi concedido à Pele Rara®: manter a marca e a linha de origem ("Depoimento concedido à Pele Rara®, com uso autorizado."); nunca editar nem atribuir à Tela Viva. Sem rosto ou antes/depois gerados por IA.
-- Produtos e rótulos da Pele Rara® nunca recebem a marca Tela Viva. Tela Viva é a loja/representante; onde se fala do produto, do protocolo ou da comparação, a marca é **Pele Rara®** (ex.: coluna da tabela comparativa). Imagens do fabricante só com o crédito e sem alteração do conteúdo (exceto recorte para tirar rosto).
-- Ilustrações de mecanismo levam "representação ilustrativa".
-- "O único protocolo que começa antes da agulha" é afirmação absoluta do Erico: manter, mas ele deve guardar a pesquisa que a sustenta.
+## Compliance — fonte de verdade: o flyer Pele Rara® (decisão do Erico, 03/12/2026)
+- Textos, imagens e ensaios vêm só do flyer, com crédito Pele Rara® e "uso autorizado pelo fabricante". Imagens sem alteração (exceto recorte). O Erico tem respaldo do fabricante para as fotos e o comparativo das pernas.
+- Redação autorizada pelo Erico: "regeneração / favorece a recuperação da pele" (nunca "cicatriza"); termo genérico no lugar de infecção, queloide e hematoma ("intercorrências na pele", "alterações pontuais"); "ação calmante" em vez de redução de inflamação; "calor local" no lugar de "febre local". Não reintroduzir os termos originais.
+- Comparativo das pernas, conforme o flyer: perna 1 (figura feminina, pele avermelhada) = produto do mercado; perna 2 (tigre) = Pele Rara®. O depoimento antigo da Paula Carolina (legendas ao contrário) saiu do site; só volta com autorização escrita e legendas conferidas na página da Pele Rara®.
+- Vitrines de produto: itens do carrinho (Espuma Facial de Sensação Ultra-Leve 150 ml + Hidratante Concentrado 60 g). Hidratante Reforço Protetor só em texto.
+- Continuam proibidos sem documento do fabricante: "vegano", "cruelty-free", "dermatologicamente testado", nº ANVISA, "troca 30 dias", "envio rastreado", prazos de resposta. Nunca inventar número de registro, métrica ou estudo.
+- Não incluir no site rotina de uso detalhada (frequências) que não esteja no flyer. Rodapé mantém: não aplicar o hidratante sobre ferida aberta ou crosta.
+- Produtos e rótulos da Pele Rara® nunca recebem a marca Tela Viva; Tela Viva é a loja/representante.
+- Sem rosto nem antes/depois gerados por IA; sem ilustrações próprias de mecanismo.
+- Ao falar de evidência (fora do site), lembrar que os ensaios são in vitro, ex vivo e imuno-histoquímica, não estudo clínico em pele tatuada.
 
 ## Stack e armadilhas
 Vite 5, HTML/CSS/JS puros (ES modules). `vite.config.js` → `base: '/telaviva/'`.
@@ -54,11 +53,5 @@ Originais em alta resolução das imagens Pele Rara (hoje 600 px); protocolo vig
 1. Revisão visual: já conferida por screenshots (Chromium headless via Playwright Python + `vite preview`), que funciona mesmo quando o navegador do MCP bloqueia localhost.
 2. (feito) imagens otimizadas; sobram `public/brand/emblema.*` como fonte de marca, fora das páginas.
 3. Analytics sem cookie, só com decisão do Erico; hoje `data-track` não é lido por nada.
-4. Quando houver acervo real: preencher `TESTIMONIALS` em `src/main.js` (campos: quote, name, phase; image/studio/city opcionais).
+4. Depoimentos: só com acervo real autorizado (a seção foi removida na versão do flyer).
 5. Depois: checkout próprio (Next/React, componentes já isolados em `init*`) — Tech Lead propõe antes.
-
-## Foto do kit
-`public/img/kit-tattoo-*.webp`: cena gerada (braço tatuado, sem rosto) com os rótulos aplicados a partir dos arquivos oficiais da Pele Rara (bisnaga: render oficial do Hidratante Concentrado 2X 60 g; espuma: texto da caixa oficial). Legenda "Imagem ilustrativa". Nunca gerar rótulo por IA: renders com microtexto corrompido não servem de fonte.
-
-## Depoimento da Paula
-Card com citação + 2 fotos lado a lado, legendas exatamente como na página da Pele Rara® ("Com Pele Rara®" = figura feminina; "Sem Pele Rara®" = tigre). `public/img/depo-paula-*.webp`. A foto do tigre saiu de um print (287 px): trocar pelo arquivo original `dep-tattoo-paula-pelerara.svg` quando o Erico enviar.
