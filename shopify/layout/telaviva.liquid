@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  {%- if template.suffix == 'telaviva-privacidade' -%}
+    {%- assign tv_title = 'Política de Privacidade — Tela Viva' -%}
+    {%- assign tv_desc = 'Como a Tela Viva trata os dados enviados pelo site.' -%}
+  {%- else -%}
+    {%- assign tv_title = 'Tela Viva — Cuidados para Pele Tatuada' -%}
+    {%- assign tv_desc = 'Antes, durante e depois da tatuagem: preparo, ruptura, resposta da pele e regeneração. Kit Tattoo com produtos Pele Rara®, tecnologia BIOCIC® e BIOBLOC®.' -%}
+  {%- endif -%}
+
+  {%- assign tv_og_image = 'tv-og-image.png' | asset_url -%}
+  {%- unless tv_og_image contains 'http' -%}{%- assign tv_og_image = tv_og_image | prepend: 'https:' -%}{%- endunless -%}
+  {%- assign tv_logo = 'tv-telaviva-icone.svg' | asset_url -%}
+  {%- unless tv_logo contains 'http' -%}{%- assign tv_logo = tv_logo | prepend: 'https:' -%}{%- endunless -%}
+
+  <title>{{ tv_title }}</title>
+  <meta name="description" content="{{ tv_desc | escape }}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="canonical" href="https://telaviva.art.br{{ request.path }}">
+  <link rel="icon" href="{{ 'tv-favicon.svg' | asset_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ 'tv-favicon-32.png' | asset_url }}" sizes="32x32" type="image/png">
+
+  <meta property="og:site_name" content="Tela Viva">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://telaviva.art.br{{ request.path }}">
+  <meta property="og:title" content="{{ tv_title | escape }}">
+  <meta property="og:description" content="{{ tv_desc | escape }}">
+  <meta property="og:image" content="{{ tv_og_image }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ tv_title | escape }}">
+  <meta name="twitter:description" content="{{ tv_desc | escape }}">
+  <meta name="twitter:image" content="{{ tv_og_image }}">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Tela Viva",
+    "legalName": "UroShop Saúde",
+    "areaServed": "BR",
+    "url": "https://telaviva.art.br",
+    "logo": {{ tv_logo | json }},
+    "description": "Cuidados para pele tatuada: produtos Pele Rara® para antes, durante e depois da tatuagem.",
+    "telephone": "+55-11-91497-7007",
+    "email": "settedistribuidora0777@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Avenida da Saudade, 626, Térreo",
+      "addressLocality": "Mauá",
+      "addressRegion": "SP",
+      "postalCode": "09360-000",
+      "addressCountry": "BR"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="{{ 'telaviva.css' | asset_url }}">
+  <script type="module" src="{{ 'telaviva.js' | asset_url }}"></script>
+  {{ content_for_header }}
+</head>
+<body>
+  {{ content_for_layout }}
+</body>
+</html>
