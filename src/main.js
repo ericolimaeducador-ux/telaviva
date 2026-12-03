@@ -1,9 +1,10 @@
 /* Fontes self-hosted (sem requisição ao Google Fonts) */
-import '@fontsource/playfair-display/latin-400.css';
-import '@fontsource/playfair-display/latin-500.css';
-import '@fontsource/inter/latin-400.css';
-import '@fontsource/inter/latin-500.css';
-import '@fontsource/inter/latin-600.css';
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/latin-500.css';
+import '@fontsource/montserrat/latin-600.css';
+import '@fontsource/montserrat/latin-700.css';
+import '@fontsource/montserrat/latin-800.css';
+import '@fontsource/oswald/latin-600.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 
 /* ============================================================
@@ -12,131 +13,10 @@ import '@fontsource/jetbrains-mono/latin-400.css';
    portável 1:1 para React/Next quando o checkout próprio entrar.
    ============================================================ */
 
-/* ─────────── Header: estado "stuck" após sair do hero ─────────── */
-function initHeader() {
-  const header = document.querySelector('.site-header');
-  const hero = document.querySelector('.hero');
-  if (!header || !hero) return;
-
-  const io = new IntersectionObserver(
-    ([entry]) => header.setAttribute('data-stuck', String(!entry.isIntersecting)),
-    { rootMargin: '-68px 0px 0px 0px', threshold: 0 }
-  );
-  io.observe(hero);
-}
-
-/* ─────────── Bifurcação B2C / B2B ───────────
-   Grava a escolha em localStorage e rola para a seção correspondente.
-   Quando houver backend, trocar por cookie httpOnly + render server-side. */
-const PATH_KEY = 'telaviva:path';
-
-function initPathSplit() {
-  const cards = document.querySelectorAll('.path-card');
-  if (!cards.length) return;
-
-  let saved = null;
-  try { saved = localStorage.getItem(PATH_KEY); } catch { /* storage bloqueado */ }
-
-  const apply = (value) => {
-    cards.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.path === value)));
-    document.documentElement.setAttribute('data-audience', value);
-  };
-
-  if (saved) apply(saved);
-
-  cards.forEach((card) => {
-    card.addEventListener('click', () => {
-      const value = card.dataset.path;
-      apply(value);
-      try { localStorage.setItem(PATH_KEY, value); } catch { /* noop */ }
-
-      const target = document.getElementById(value === 'b2b' ? 'parceiros' : 'protocolo');
-      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
-}
-
-/* ─────────── FAQ: um aberto por vez ─────────── */
-function initFaq() {
-  const items = document.querySelectorAll('.faq details');
-  items.forEach((item) => {
-    item.addEventListener('toggle', () => {
-      if (!item.open) return;
-      items.forEach((other) => { if (other !== item) other.open = false; });
-    });
-  });
-}
-
-/* ─────────── Depoimentos ───────────
-   ⚠ COMPLIANCE: só renderiza com acervo REAL licenciado.
-   Formato esperado de cada item:
-   { image?, alt?, quote, name, studio?, city?, phase, source?, compare?: [{ src, label, alt }] }
-   image/studio/city são opcionais. Imagem: só recorte da tatuagem, sem rosto.
-   Citação sempre literal, sem edição. Enquanto estiver vazio, a seção fica oculta. */
-const TESTIMONIALS = [
-  {
-    quote: 'Usei a Pele Rara® em uma perna e um hidratante 3x mais caro na outra. O lado com Pele Rara® ficou claramente melhor e com menos dor.',
-    name: 'Paula Carolina',
-    phase: 'Pós-tatuagem · comparativo lado a lado',
-    source: 'Depoimento concedido à Pele Rara®, com uso autorizado.',
-    // Fotos e legendas exatamente como na página da Pele Rara® (uso autorizado).
-    compare: [
-      { src: 'img/depo-paula-com-pele-rara.webp', label: 'Com Pele Rara®', alt: 'Tatuagem de figura feminina com caveira e flor na coxa de Paula Carolina, lado com Pele Rara®' },
-      { src: 'img/depo-paula-sem-pele-rara.webp', label: 'Sem Pele Rara®', alt: 'Tatuagem de tigre e cobra na outra perna de Paula Carolina, lado sem Pele Rara®' },
-    ],
-  },
-];
-
-const escapeHtml = (v = '') => String(v).replace(/[&<>"']/g, (c) => (
-  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
-));
-
-function initTestimonials() {
-  const section = document.querySelector('[data-component="TestimonialGrid"]');
-  const grid = document.getElementById('testimonial-grid');
-  if (!section || !grid) return;
-
-  if (!TESTIMONIALS.length) {
-    section.hidden = true;
-    section.setAttribute('data-state', 'empty');
-    return;
-  }
-
-  grid.innerHTML = TESTIMONIALS.map((t) => {
-    const who = [t.name, t.studio, t.city].filter(Boolean).map(escapeHtml).join(' · ');
-    const img = t.image
-      ? `<img src="${escapeHtml(t.image)}" alt="${escapeHtml(t.alt)}" loading="lazy" />`
-      : '';
-    const base = import.meta.env.BASE_URL;
-    const compare = t.compare?.length
-      ? `<div class="testimonial-compare">${t.compare.map((c) => `
-          <figure class="compare-shot">
-            <img src="${base}${escapeHtml(c.src)}" alt="${escapeHtml(c.alt)}" loading="lazy" width="640" height="640" />
-            <figcaption>${escapeHtml(c.label)}</figcaption>
-          </figure>`).join('')}</div>`
-      : '';
-    return `
-    <figure class="testimonial${compare ? ' testimonial--compare' : ''}">
-      ${img}
-      <figcaption class="testimonial-body">
-        <blockquote class="testimonial-quote">“${escapeHtml(t.quote)}”</blockquote>
-        <p class="testimonial-meta">${who}</p>
-        <p class="testimonial-meta">${escapeHtml(t.phase)}</p>
-        ${t.source ? `<p class="testimonial-meta testimonial-source">${escapeHtml(t.source)}</p>` : ''}
-      </figcaption>
-      ${compare}
-    </figure>`;
-  }).join('');
-
-  section.hidden = false;
-  section.setAttribute('data-state', 'ready');
-}
-
 /* ─────────── Canais de contato ───────────
-   Preencher com os dados oficiais. whatsapp: só dígitos com DDI+DDD (ex.: 5511900000000).
-   Enquanto vazio, o formulário NÃO simula envio e o botão de WhatsApp fica inativo. */
+   whatsapp: só dígitos com DDI+DDD. Enquanto vazio, o formulário NÃO simula
+   envio e o botão de WhatsApp fica inativo. */
 const CONTACT = { whatsapp: '5511914977007', email: 'settedistribuidora0777@gmail.com' };
-
 
 const waLink = (text = '') =>
   `https://wa.me/${CONTACT.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
@@ -281,7 +161,7 @@ function initPartnerForm() {
 /* ─────────── Reveal progressivo ─────────── */
 function initReveal() {
   const targets = document.querySelectorAll(
-    '.section .eyebrow, .section .h2, .section-lede, .path-card, .phase, .stat, .rigor, .kit-media, .kit-info, .table-scroll, .partner-form'
+    '.stage, .product, .leg, .statement, .trial, .histo figure, .partner-form'
   );
   if (!targets.length) return;
 
@@ -307,7 +187,7 @@ function initReveal() {
 function initPendingLinks() {
   document.querySelectorAll('[data-pending="true"]').forEach((el) => {
     if (CONTACT.whatsapp) {
-      el.href = waLink('Olá! Tenho uma dúvida sobre o protocolo do Kit Tattoo Pele Rara®.');
+      el.href = waLink('Olá! Tenho uma dúvida sobre o Kit Tattoo Pele Rara®.');
       el.target = '_blank';
       el.rel = 'noopener';
       el.removeAttribute('data-pending');
@@ -325,10 +205,6 @@ function initYear() {
 
 /* ─────────── Bootstrap ─────────── */
 function boot() {
-  initHeader();
-  initPathSplit();
-  initFaq();
-  initTestimonials();
   initPartnerForm();
   initReveal();
   initPendingLinks();
