@@ -43,6 +43,12 @@ if (/\{\{|\{%/.test(body)) throw new Error('Liquid-like tokens found in body');
 
 body = body.replace(buyRe, () => BUY_LIQUID);
 
+// Media already uploaded to Shopify Files (same file names): images and hero video/poster come from file_url.
+// Fonts (referenced from the CSS) still use MEDIA_BASE: Shopify Files does not take font uploads by URL.
+const FILE_RE = new RegExp(`${MEDIA_BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/(?:img/flyer|video)/([^"\\s,)]+)`, 'g');
+body = body.replace(FILE_RE, (_m, f) => `{% endraw %}{{ '${f}' | file_url }}{% raw %}`);
+if (new RegExp(`${MEDIA_BASE}/(img|video)/`).test(body)) throw new Error('media still pointing to MEDIA_BASE');
+
 writeFileSync(new URL('sections/telaviva-landing.liquid', out),
 `{% comment %} GERADO por scripts/build-shopify.mjs a partir de index.html (flyer Pele Rara). Não edite aqui. {% endcomment %}
 {% raw %}${body.trim()}{% endraw %}
