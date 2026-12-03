@@ -8,7 +8,7 @@ Módulo novo → apresentar plano e esperar "ok" antes de codar.
 Landing page **Tela Viva — Cuidados para Pele Tatuada**. Erico é representante oficial da **Pele Rara®** (marca da Sympol Biotecnologia LTDA) para o segmento de tatuagem. Produto: Kit Tattoo (Espuma Facial de Sensação Ultra-Leve 150 ml, BioBloc + Hidratante Concentrado 60 g, BioCic®; antes era 30 g, trocado por decisão do Erico).
 Diferencial: protocolo em 3 fases, com preparo ANTES da tatuagem.
 Operadora: JSETTE7 Comércio de Produtos Médicos e Hospitalares LTDA, CNPJ 54.765.439/0001-34 (a marca é Tela Viva; o nome da empresa só aparece no rodapé/JSON-LD).
-Objetivo no lançamento: **captação** (B2B estúdios + interessados). Sem checkout, sem preço publicado. Checkout próprio só depois.
+Objetivo: **loja** (decisão do Erico, 03/12/2026). Na Shopify (produção) o Kit tem preço (R$ 179,90, vindo do produto `kit-pos-tatuagem`) e botão "Comprar o Kit" que leva ao checkout da Shopify (`/cart/<variant>:1`; Mercado Pago Checkout Pro e Pix ativos). O espelho do GitHub Pages segue em modo captação ("Quero ser avisado"). Captação B2B (formulário de parcerias) continua.
 Política de Privacidade em `politica-de-privacidade.html` (Vite multi-page), com link no formulário e no rodapé. Minuta v1.0, pendente de revisão jurídica; atualizar a lista de operadores sempre que mudar um fornecedor.
 
 ## Estado atual (branch feat/flyer-redesign; main ainda com a versão anterior até o merge)
