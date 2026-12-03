@@ -85,10 +85,10 @@
 
 <!-- ───────────────────────── 01 · HERO ───────────────────────── -->
 <section class="hero" id="top" data-component="SkinHero">
-  <div class="hero-video" data-video-id="K-dAS5cQBQQ" data-component="HeroVideo">
-    <div class="hero-video-frame" data-video-frame>
-      <a class="hero-video-fallback" href="https://www.youtube.com/watch?v=K-dAS5cQBQQ" target="_blank" rel="noopener">Assistir ao vídeo no YouTube</a>
-    </div>
+  <div class="hero-video" data-component="HeroVideo">
+    <video class="hero-video-el" data-hero-video muted loop playsinline preload="metadata" poster="/telaviva/video/hero-poster.webp" aria-label="Vídeo de apresentação, sem áudio, em repetição">
+      <source src="/telaviva/video/hero.mp4" type="video/mp4">
+    </video>
     <button class="hero-video-toggle" type="button" data-video-toggle aria-pressed="false" hidden>Pausar vídeo</button>
   </div>
   <div class="wrap">

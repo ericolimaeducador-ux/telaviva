@@ -199,54 +199,26 @@ function initPendingLinks() {
 }
 
 function initHeroVideo() {
-  const box = document.querySelector('.hero-video');
-  if (!box) return;
-  const id = box.dataset.videoId;
-  const frame = box.querySelector('[data-video-frame]');
-  const toggle = box.querySelector('[data-video-toggle]');
+  const video = document.querySelector('[data-hero-video]');
+  const toggle = document.querySelector('[data-video-toggle]');
+  if (!video || !toggle) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const base = 'https://www.youtube-nocookie.com/embed/' + id;
-  const common = 'mute=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1';
-
-  const mount = (autoplayLoop) => {
-    frame.replaceChildren();
-    const f = document.createElement('iframe');
-    f.title = 'Vídeo de apresentação (sem áudio, em repetição)';
-    f.allow = 'autoplay; encrypted-media; picture-in-picture';
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    f.src = autoplayLoop
-      ? base + '?autoplay=1&loop=1&playlist=' + id + '&controls=0&disablekb=1&' + common
-      : base + '?autoplay=1&controls=1&' + common;
-    frame.append(f);
-    if (autoplayLoop && toggle) {
-      toggle.hidden = false;
-      let playing = true;
-      toggle.addEventListener('click', () => {
-        playing = !playing;
-        f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: playing ? 'playVideo' : 'pauseVideo', args: [] }), '*');
-        toggle.textContent = playing ? 'Pausar vídeo' : 'Reproduzir vídeo';
-        toggle.setAttribute('aria-pressed', String(!playing));
-      });
-    }
+  const setState = (playing) => {
+    toggle.textContent = playing ? 'Pausar vídeo' : 'Reproduzir vídeo';
+    toggle.setAttribute('aria-pressed', String(!playing));
   };
-
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    if (video.paused) video.play().catch(() => {}); else video.pause();
+  });
+  video.addEventListener('play', () => setState(true));
+  video.addEventListener('pause', () => setState(false));
   if (reduced) {
-    // Sem movimento automático: só a imagem, e o vídeo abre quando a pessoa pedir.
-    frame.replaceChildren();
-    const img = document.createElement('img');
-    img.className = 'hero-video-thumb';
-    img.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
-    img.alt = '';
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'hero-video-play';
-    btn.innerHTML = '<span>Reproduzir vídeo</span>';
-    btn.addEventListener('click', () => mount(false), { once: true });
-    frame.append(img, btn);
-  } else if (document.readyState === 'complete') {
-    mount(true);
+    // Sem movimento automático: fica o quadro de apoio até a pessoa pedir.
+    video.pause();
+    setState(false);
   } else {
-    window.addEventListener('load', () => mount(true), { once: true });
+    video.play().catch(() => setState(false));
   }
 }
 
